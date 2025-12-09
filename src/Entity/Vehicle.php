@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\VehicleRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\ObjectMapper\Attribute\Map;
 
@@ -23,6 +25,17 @@ class Vehicle
 
     #[ORM\Column]
     private ?int $year = null;
+
+    /**
+     * @var Collection<int, VehicleLog>
+     */
+    #[ORM\OneToMany(targetEntity: VehicleLog::class, mappedBy: 'vehicle_id')]
+    private Collection $vehicleLogs;
+
+    public function __construct()
+    {
+        $this->vehicleLogs = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -61,6 +74,36 @@ class Vehicle
     public function setYear(int $year): static
     {
         $this->year = $year;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, VehicleLog>
+     */
+    public function getVehicleLogs(): Collection
+    {
+        return $this->vehicleLogs;
+    }
+
+    public function addVehicleLog(VehicleLog $vehicleLog): static
+    {
+        if (!$this->vehicleLogs->contains($vehicleLog)) {
+            $this->vehicleLogs->add($vehicleLog);
+            $vehicleLog->setVehicleId($this);
+        }
+
+        return $this;
+    }
+
+    public function removeVehicleLog(VehicleLog $vehicleLog): static
+    {
+        if ($this->vehicleLogs->removeElement($vehicleLog)) {
+            // set the owning side to null (unless already changed)
+            if ($vehicleLog->getVehicleId() === $this) {
+                $vehicleLog->setVehicleId(null);
+            }
+        }
 
         return $this;
     }
