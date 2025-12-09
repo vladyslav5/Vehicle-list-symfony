@@ -5,6 +5,9 @@ namespace App\Entity;
 use App\Enum\ActionEnum;
 use App\Repository\VehicleLogRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\ObjectMapper\Attribute\Map;
+use Symfony\Component\Serializer\Attribute\Ignore;
+use Symfony\Component\Serializer\Attribute\SerializedName;
 
 #[ORM\Entity(repositoryClass: VehicleLogRepository::class)]
 class VehicleLog
@@ -15,8 +18,10 @@ class VehicleLog
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'vehicleLogs')]
-    #[ORM\JoinColumn(nullable: false)]
-    private ?Vehicle $vehicle_id = null;
+    #[ORM\JoinColumn(name: "vehicle_id", referencedColumnName: "id", nullable: false)]
+    #[Ignore]
+    #[Map(if: false)]
+    private ?Vehicle $vehicle = null;
 
     #[ORM\Column(enumType: ActionEnum::class)]
     private ?ActionEnum $action = null;
@@ -29,14 +34,14 @@ class VehicleLog
         return $this->id;
     }
 
-    public function getVehicleId(): ?Vehicle
+    public function getVehicle(): ?Vehicle
     {
-        return $this->vehicle_id;
+        return $this->vehicle;
     }
 
-    public function setVehicleId(?Vehicle $vehicle_id): static
+    public function setVehicle(?Vehicle $vehicle): static
     {
-        $this->vehicle_id = $vehicle_id;
+        $this->vehicle = $vehicle;
 
         return $this;
     }
@@ -53,6 +58,7 @@ class VehicleLog
         return $this;
     }
 
+    #[SerializedName("created_at")]
     public function getCreatedAt(): ?\DateTimeImmutable
     {
         return $this->created_at;

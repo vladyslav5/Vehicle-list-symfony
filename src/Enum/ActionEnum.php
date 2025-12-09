@@ -4,7 +4,7 @@ namespace App\Enum;
 
 enum ActionEnum: string
 {
-    case Create = 'create';
-    case Update = 'update';
-    case Delete = 'delete';
+    case CREATE = 'create';
+    case UPDATE = 'update';
+    case DELETE = 'delete';
 }

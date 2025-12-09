@@ -29,7 +29,9 @@ class Vehicle
     /**
      * @var Collection<int, VehicleLog>
      */
-    #[ORM\OneToMany(targetEntity: VehicleLog::class, mappedBy: 'vehicle_id')]
+
+    #[Map(if: false)]
+    #[ORM\OneToMany(targetEntity: VehicleLog::class, mappedBy: 'vehicle')]
     private Collection $vehicleLogs;
 
     public function __construct()
@@ -90,7 +92,7 @@ class Vehicle
     {
         if (!$this->vehicleLogs->contains($vehicleLog)) {
             $this->vehicleLogs->add($vehicleLog);
-            $vehicleLog->setVehicleId($this);
+            $vehicleLog->setVehicle($this);
         }
 
         return $this;
@@ -100,8 +102,8 @@ class Vehicle
     {
         if ($this->vehicleLogs->removeElement($vehicleLog)) {
             // set the owning side to null (unless already changed)
-            if ($vehicleLog->getVehicleId() === $this) {
-                $vehicleLog->setVehicleId(null);
+            if ($vehicleLog->getVehicle() === $this) {
+                $vehicleLog->setVehicle(null);
             }
         }
 
