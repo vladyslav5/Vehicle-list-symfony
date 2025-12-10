@@ -18,7 +18,7 @@ class VehicleLog
     private ?int $id = null;
 
     #[ORM\ManyToOne(inversedBy: 'vehicleLogs')]
-    #[ORM\JoinColumn(name: "vehicle_id", referencedColumnName: "id", nullable: false)]
+    #[ORM\JoinColumn(name: "vehicle_id", referencedColumnName: "id", nullable: true,onDelete: 'SET NULL')]
     #[Ignore]
     #[Map(if: false)]
     private ?Vehicle $vehicle = null;

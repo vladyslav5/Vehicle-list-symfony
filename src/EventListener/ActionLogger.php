@@ -46,7 +46,7 @@ class ActionLogger
     function postRemove(Vehicle $vehicle)
     {
         $vehicle_log = new VehicleLog();
-       $vehicle_log->setVehicle($vehicle);
+//       $vehicle_log->setVehicle($vehicle);
         $vehicle_log->setAction(ActionEnum::DELETE);
         $vehicle_log->setCreatedAt(new \DateTimeImmutable());
         $this->em->persist($vehicle_log);
